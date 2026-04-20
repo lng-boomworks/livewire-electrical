@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
+import { getEntry } from 'astro:content';
+
+const page = await getEntry('pages', 'team');
+const d = page.data;
+---
+
+<Base title={d.seo_title ?? d.title} description={d.seo_description}>
+  <Navbar client:load />
+  <main class="pt-[72px]">
+    <section class="bg-cream py-20 md:py-32">
+      <div class="max-w-3xl mx-auto px-4 text-center">
+        <span class="text-teal-mid font-medium uppercase tracking-wide text-sm mb-4 block">Team</span>
+        <h1 class="mb-6">{d.hero_heading}</h1>
+        <p class="text-xl text-text-muted">{d.hero_subheading}</p>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-32">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="mb-4">{`{{TEAM_INTRO_HEADING}}`}</h2>
+          <p class="text-lg text-text-muted">{`{{TEAM_INTRO}}`}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
+          <div class="text-center">
+            <div class="aspect-square rounded-[24px] overflow-hidden bg-teal-pale border border-border/50 mb-6 flex items-center justify-center">
+              <span class="text-text-muted">{`{{TEAM_MEMBER_1_PHOTO_ALT}}`}</span>
+            </div>
+            <span class="text-teal-mid font-medium uppercase tracking-wide text-sm mb-2 block">Founder</span>
+            <h3 class="text-2xl mb-2">{`{{TEAM_MEMBER_1_NAME}}`}</h3>
+            <p class="text-teal-mid font-medium mb-4">{`{{TEAM_MEMBER_1_ROLE}}`}</p>
+            <p class="text-text-muted leading-relaxed">{`{{TEAM_MEMBER_1_BIO}}`}</p>
+          </div>
+          <div class="text-center">
+            <div class="aspect-square rounded-[24px] overflow-hidden bg-teal-pale border border-border/50 mb-6 flex items-center justify-center">
+              <span class="text-text-muted">{`{{TEAM_MEMBER_2_PHOTO_ALT}}`}</span>
+            </div>
+            <span class="text-teal-mid font-medium uppercase tracking-wide text-sm mb-2 block">Electrician</span>
+            <h3 class="text-2xl mb-2">{`{{TEAM_MEMBER_2_NAME}}`}</h3>
+            <p class="text-teal-mid font-medium mb-4">{`{{TEAM_MEMBER_2_ROLE}}`}</p>
+            <p class="text-text-muted leading-relaxed">{`{{TEAM_MEMBER_2_BIO}}`}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-ivory">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="mb-4">Qualifications & credentials</h2>
+          <p class="text-lg text-text-muted">Properly qualified. Properly registered. Properly insured.</p>
+        </div>
+        <ul class="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto text-text-body">
+          <li class="bg-white p-6 rounded-xl border border-border">{`{{CREDENTIAL_1}}`}</li>
+          <li class="bg-white p-6 rounded-xl border border-border">{`{{CREDENTIAL_2}}`}</li>
+          <li class="bg-white p-6 rounded-xl border border-border">{`{{CREDENTIAL_3}}`}</li>
+          <li class="bg-white p-6 rounded-xl border border-border">{`{{CREDENTIAL_4}}`}</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-24 bg-teal-deep text-center px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-white mb-6">Work with us</h2>
+        <p class="text-teal-light text-lg mb-10">Tell us what you need — we'll come back with a free quote, in English or Spanish.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="/contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-[15px] font-medium bg-white text-teal-deep hover:bg-white/90 transition-all">Get in touch</a>
+          <a href="tel:+34604145242" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-[15px] font-medium border border-white/40 text-white hover:bg-white/10 transition-all">Call +34 604 14 52 42</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer client:load />
+</Base>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lng-boomworks.github.io/livewire-electrical/sitemap-index.xml

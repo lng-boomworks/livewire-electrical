@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
+import { getEntry } from 'astro:content';
+
+const page = await getEntry('pages', 'blog');
+const d = page.data;
+
+const posts = [
+  { title: '{{POST_1_TITLE}}', excerpt: '{{POST_1_EXCERPT}}', date: '{{POST_1_DATE}}', href: '#' },
+  { title: '{{POST_2_TITLE}}', excerpt: '{{POST_2_EXCERPT}}', date: '{{POST_2_DATE}}', href: '#' },
+  { title: '{{POST_3_TITLE}}', excerpt: '{{POST_3_EXCERPT}}', date: '{{POST_3_DATE}}', href: '#' },
+];
+---
+
+<Base title={d.seo_title ?? d.title} description={d.seo_description}>
+  <Navbar client:load />
+  <main class="pt-[72px]">
+    <section class="bg-cream py-20 md:py-32">
+      <div class="max-w-3xl mx-auto px-4 text-center">
+        <span class="text-teal-mid font-medium uppercase tracking-wide text-sm mb-4 block">Blog</span>
+        <h1 class="mb-6">{d.hero_heading}</h1>
+        <p class="text-xl text-text-muted">{d.hero_subheading}</p>
+      </div>
+    </section>
+
+    <section class="py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-lg text-text-muted">{`{{BLOG_INTRO}}`}</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post) => (
+            <a href={post.href} class="block group">
+              <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-teal-pale border border-border/50 mb-5 flex items-center justify-center">
+                <span class="text-text-muted text-sm">Post image</span>
+              </div>
+              <span class="text-xs text-text-muted uppercase tracking-wide">{post.date}</span>
+              <h3 class="text-xl mt-2 mb-2 group-hover:text-teal-mid transition-colors">{post.title}</h3>
+              <p class="text-text-muted leading-relaxed text-[15px]">{post.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-ivory text-center px-4">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="mb-6">Questions? Get in touch.</h2>
+        <p class="text-lg text-text-muted mb-8">Need specific advice for your property? We answer every enquiry ourselves — in English or Spanish.</p>
+        <a href="/contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-[15px] font-medium bg-teal-deep text-white hover:opacity-90 transition-all">Contact Livewire</a>
+      </div>
+    </section>
+  </main>
+  <Footer client:load />
+</Base>

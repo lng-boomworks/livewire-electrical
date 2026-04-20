@@ -1,0 +1,25 @@
+# Livewire Electrical
+
+> Bilingual (English & Spanish) electricians serving the southern Costa Blanca.
+
+Fully qualified, fully insured, Boletín/CIE certified electricians based in La Marina Urb, San Fulgencio, 03177 Alicante, Spain. Domestic and commercial electrical work for expat and Spanish customers across La Marina, San Fulgencio, Guardamar, Torrevieja and Orihuela Costa.
+
+## Services
+- Domestic electrical — rewires, consumer units, sockets, lighting, pool & garden circuits
+- Commercial & villas — bars, shops, restaurants, rental-villa compliance
+- EV charging & solar-ready upgrades
+- Emergency callouts — same-day Mon–Sat
+
+## Contact
+- Phone: +34 604 14 52 42
+- Address: La Marina Urb, San Fulgencio, 03177 Alicante, Spain
+- Languages: English, Spanish
+
+## Key pages
+- Home: https://lng-boomworks.github.io/livewire-electrical/
+- Services: https://lng-boomworks.github.io/livewire-electrical/services
+- About: https://lng-boomworks.github.io/livewire-electrical/about
+- Team: https://lng-boomworks.github.io/livewire-electrical/team
+- Gallery: https://lng-boomworks.github.io/livewire-electrical/gallery
+- Blog: https://lng-boomworks.github.io/livewire-electrical/blog
+- Contact: https://lng-boomworks.github.io/livewire-electrical/contact
