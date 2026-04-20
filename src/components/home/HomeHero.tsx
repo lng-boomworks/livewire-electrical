@@ -1,6 +1,7 @@
 import { FadeIn } from "../FadeIn";
 import { Button } from "../Button";
 import { TrustPill } from "../TrustPill";
+import { withBase } from "../../lib/paths";
 
 interface HomeHeroProps {
   heading?: string;
@@ -23,8 +24,8 @@ export function HomeHero({
             <h1 className="mb-6 text-balance">{heading}</h1>
             <p className="text-xl text-text-muted mb-8 text-balance">{subheading}</p>
             <div className="flex flex-wrap gap-4 mb-2">
-              <Button href={ctaUrl}>{ctaText}</Button>
-              <Button variant="ghost" href="/contact">Contact us</Button>
+              <Button href={withBase(ctaUrl)}>{ctaText}</Button>
+              <Button variant="ghost" href="tel:+34604145242">Call +34 604 14 52 42</Button>
             </div>
             <p className="text-sm text-text-muted italic mb-10">Free initial consultation</p>
             <div className="flex flex-wrap gap-2">

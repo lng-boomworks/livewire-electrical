@@ -2,6 +2,7 @@ import { Navbar } from "../Navbar";
 import { Footer } from "../Footer";
 import { HomeHero } from "./HomeHero";
 import { Services } from "./Services";
+import { Reviews } from "./Reviews";
 import { FinalCTA } from "./FinalCTA";
 
 interface HomePageProps {
@@ -17,7 +18,7 @@ export function HomePage(props: HomePageProps) {
   return (
     <>
       <Navbar />
-      <main className="pt-[72px]">
+      <main className="pt-[80px]">
         <HomeHero
           heading={props.heroHeading}
           subheading={props.heroSubheading}
@@ -25,6 +26,7 @@ export function HomePage(props: HomePageProps) {
           ctaUrl={props.heroCtaUrl}
         />
         <Services />
+        <Reviews />
         <FinalCTA
           heading={props.ctaHeading}
           text={props.ctaText}

@@ -4,6 +4,7 @@ import { Footer } from "../Footer";
 import { FadeIn } from "../FadeIn";
 import { Button } from "../Button";
 import { Mail, Phone, Calendar, CheckCircle2 } from "lucide-react";
+import { withBase } from "../../lib/paths";
 
 interface ContactPageProps {
   heroHeading?: string;
@@ -29,7 +30,7 @@ export function ContactPage({
   return (
     <>
       <Navbar />
-      <main className="pt-[72px]">
+      <main className="pt-[80px]">
         <div className="flex flex-col bg-cream min-h-screen pb-24">
           <section className="py-20 text-center px-4">
             <FadeIn>
@@ -84,7 +85,7 @@ export function ContactPage({
                     <CheckCircle2 className="w-16 h-16 text-sage mx-auto mb-6" />
                     <h2 className="text-2xl mb-4">Thank you for getting in touch</h2>
                     <p className="text-text-muted text-lg mb-8">We aim to respond within one business day.</p>
-                    <Button href="/" variant="ghost">Back to home</Button>
+                    <Button href={withBase("/")} variant="ghost">Back to home</Button>
                   </div>
                 ) : (
                 <form
@@ -133,9 +134,25 @@ export function ContactPage({
                         <input name="email" id="email" type="email" required className="w-full px-4 py-3 rounded-lg border border-border focus:ring-teal-mid focus:outline-none focus:ring-2 focus:border-transparent transition-all bg-cream/50" />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-text-body mb-2" htmlFor="phone">Phone number</label>
-                        <input name="phone" id="phone" type="tel" className="w-full px-4 py-3 rounded-lg border border-border focus:ring-teal-mid focus:outline-none focus:ring-2 focus:border-transparent transition-all bg-cream/50" />
+                        <label className="block text-sm font-medium text-text-body mb-2" htmlFor="phone">Phone number <span className="text-red-500">*</span></label>
+                        <input name="phone" id="phone" type="tel" required className="w-full px-4 py-3 rounded-lg border border-border focus:ring-teal-mid focus:outline-none focus:ring-2 focus:border-transparent transition-all bg-cream/50" />
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-text-body mb-2" htmlFor="town">Town / area <span className="text-red-500">*</span></label>
+                      <select name="town" id="town" required defaultValue="" className="w-full px-4 py-3 rounded-lg border border-border focus:ring-teal-mid focus:outline-none focus:ring-2 focus:border-transparent transition-all bg-cream/50 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23017AAA%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><polyline points=%226 9 12 15 18 9%22/></svg>')] bg-[length:16px_16px] bg-[right_16px_center] bg-no-repeat pr-10">
+                        <option value="" disabled>Select your area</option>
+                        <option value="La Marina">La Marina</option>
+                        <option value="San Fulgencio">San Fulgencio</option>
+                        <option value="Guardamar del Segura">Guardamar del Segura</option>
+                        <option value="Torrevieja">Torrevieja</option>
+                        <option value="Orihuela Costa">Orihuela Costa</option>
+                        <option value="Rojales / Ciudad Quesada">Rojales / Ciudad Quesada</option>
+                        <option value="Elche / Crevillente">Elche / Crevillente</option>
+                        <option value="Other (southern Costa Blanca)">Other (southern Costa Blanca)</option>
+                      </select>
+                      <p className="text-xs text-text-muted mt-2">Helps us plan the callout route - pick the closest if you're between towns.</p>
                     </div>
 
                     <div>
@@ -147,7 +164,7 @@ export function ContactPage({
                       <label className="flex items-start gap-3 cursor-pointer">
                         <input type="checkbox" name="consent" required className="w-5 h-5 mt-1 text-teal-deep bg-cream border-border focus:ring-teal-mid rounded" />
                         <span className="text-sm text-text-muted leading-relaxed">
-                          I consent to my details being stored to respond to this enquiry, in line with the <a href="/privacy" target="_blank" className="text-teal-mid underline">Privacy Notice</a>. <span className="text-red-500">*</span>
+                          I consent to my details being stored to respond to this enquiry, in line with the <a href={withBase("/privacy")} target="_blank" className="text-teal-mid underline">Privacy Notice</a>. <span className="text-red-500">*</span>
                         </span>
                       </label>
                     </div>

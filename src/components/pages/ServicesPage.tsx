@@ -2,7 +2,31 @@ import { Navbar } from "../Navbar";
 import { Footer } from "../Footer";
 import { FadeIn } from "../FadeIn";
 import { Button } from "../Button";
-import { Home, Building2, Zap, Plug, CheckCircle2 } from "lucide-react";
+import {
+  Home,
+  Building2,
+  Zap,
+  Plug,
+  CheckCircle2,
+  Cable,
+  ShieldCheck,
+  Lightbulb,
+  Waves,
+  Store,
+  KeyRound,
+  Siren,
+  Wrench,
+  BatteryCharging,
+  Gauge,
+  Sun,
+  FileText,
+  Clock,
+  Search,
+  ZapOff,
+  Euro,
+  type LucideIcon,
+} from "lucide-react";
+import { withBase } from "../../lib/paths";
 
 function CheckItem({ children }: { children: React.ReactNode }) {
   return (
@@ -13,11 +37,63 @@ function CheckItem({ children }: { children: React.ReactNode }) {
   );
 }
 
-const services = [
-  { id: "domestic", icon: Home, title: "Domestic electrical", desc: "Everything the home needs, from a single socket to a full rewire — with Spanish Boletín / CIE certification where required.", bullets: ["Full and partial rewires with certification", "Consumer unit upgrades and fault-finding", "Lighting design, sockets and switches", "Pool, jacuzzi and garden circuits"] },
-  { id: "commercial", icon: Building2, title: "Commercial & villas", desc: "Bars, restaurants, shops, offices and rental villas — compliance upgrades, fit-outs and ongoing maintenance.", bullets: ["Shop, bar and restaurant fit-outs", "Villa-rental compliance upgrades", "Emergency lighting and safety checks", "Maintenance contracts and routine inspections"] },
-  { id: "ev-solar", icon: Zap, title: "EV charging & solar-ready", desc: "Home EV charger installation and solar-ready upgrades for modern Costa Blanca homes.", bullets: ["Home EV charger installation", "Load calculations and consumer unit prep", "Solar-ready wiring and isolation", "Advice on tariffs, grants and compliance"] },
-  { id: "emergency", icon: Plug, title: "Emergency callouts", desc: "Lost power? Tripped breaker? We pick up the phone and turn up the same day across the southern Costa Blanca.", bullets: ["Same-day callouts Mon–Sat", "Fault-finding and immediate make-safe", "Tripping and earth leakage diagnostics", "Transparent hourly rates"] },
+type ServiceBullet = { icon: LucideIcon; text: string };
+
+const services: {
+  id: string;
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  bullets: ServiceBullet[];
+}[] = [
+  {
+    id: "domestic",
+    icon: Home,
+    title: "Domestic electrical",
+    desc: "Everything the home needs, from a single socket to a full rewire - with Spanish Boletín / CIE certification where required.",
+    bullets: [
+      { icon: Cable, text: "Full and partial rewires with certification" },
+      { icon: ShieldCheck, text: "Consumer unit upgrades and fault-finding" },
+      { icon: Lightbulb, text: "Lighting design, sockets and switches" },
+      { icon: Waves, text: "Pool, jacuzzi and garden circuits" },
+    ],
+  },
+  {
+    id: "commercial",
+    icon: Building2,
+    title: "Commercial & villas",
+    desc: "Bars, restaurants, shops, offices and rental villas - compliance upgrades, fit-outs and ongoing maintenance.",
+    bullets: [
+      { icon: Store, text: "Shop, bar and restaurant fit-outs" },
+      { icon: KeyRound, text: "Villa-rental compliance upgrades" },
+      { icon: Siren, text: "Emergency lighting and safety checks" },
+      { icon: Wrench, text: "Maintenance contracts and routine inspections" },
+    ],
+  },
+  {
+    id: "ev-solar",
+    icon: Zap,
+    title: "EV charging & solar-ready",
+    desc: "Home EV charger installation and solar-ready upgrades for modern Costa Blanca homes.",
+    bullets: [
+      { icon: BatteryCharging, text: "Home EV charger installation" },
+      { icon: Gauge, text: "Load calculations and consumer unit prep" },
+      { icon: Sun, text: "Solar-ready wiring and isolation" },
+      { icon: FileText, text: "Advice on tariffs, grants and compliance" },
+    ],
+  },
+  {
+    id: "emergency",
+    icon: Plug,
+    title: "Emergency callouts",
+    desc: "Lost power? Tripped breaker? We pick up the phone and turn up the same day across the southern Costa Blanca.",
+    bullets: [
+      { icon: Clock, text: "Same-day callouts Mon–Sat" },
+      { icon: Search, text: "Fault-finding and immediate make-safe" },
+      { icon: ZapOff, text: "Tripping and earth leakage diagnostics" },
+      { icon: Euro, text: "Transparent hourly rates" },
+    ],
+  },
 ];
 
 interface ServicesPageProps {
@@ -32,7 +108,7 @@ export function ServicesPage({
   return (
     <>
       <Navbar />
-      <main className="pt-[72px]">
+      <main className="pt-[80px]">
         <div className="flex flex-col bg-white">
           <section className="bg-cream py-20 md:py-32">
             <div className="max-w-4xl mx-auto px-4 text-center">
@@ -55,16 +131,27 @@ export function ServicesPage({
                       <h2 className="text-3xl mb-4">{service.title}</h2>
                       <p className="text-text-muted text-lg">{service.desc}</p>
                     </div>
-                    <div className="md:w-2/3 bg-ivory rounded-2xl p-8 md:p-10 border border-border/50">
-                      <ul className="space-y-5">
-                        {service.bullets.map((bullet, idx) => (
-                          <li key={idx} className="flex gap-4">
-                            <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                              <div className="w-2 h-2 rounded-full bg-sage" />
-                            </div>
-                            <span className="text-lg text-text-body">{bullet}</span>
-                          </li>
-                        ))}
+                    <div className="md:w-2/3 bg-ivory rounded-2xl p-6 md:p-8 border border-border/50">
+                      <ul className="grid sm:grid-cols-2 gap-3">
+                        {service.bullets.map((bullet, idx) => {
+                          const Icon = bullet.icon;
+                          return (
+                            <li
+                              key={idx}
+                              className="flex items-center gap-4 bg-white rounded-xl p-4 border border-border/60 hover:border-teal-mid hover:shadow-sm transition-all group"
+                            >
+                              <div className="w-11 h-11 rounded-xl bg-teal-pale flex items-center justify-center shrink-0 group-hover:bg-teal-deep transition-colors">
+                                <Icon
+                                  className="w-5 h-5 text-teal-deep group-hover:text-white transition-colors"
+                                  strokeWidth={1.75}
+                                />
+                              </div>
+                              <span className="text-[15px] text-text-body leading-snug">
+                                {bullet.text}
+                              </span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   </div>
@@ -108,7 +195,7 @@ export function ServicesPage({
               <h2 className="text-white mb-6">Not sure which service you need?</h2>
               <p className="text-lg text-white/70 mb-10">Get in touch and we'll help you find the right fit.</p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Button variant="white" href="/contact">Get in touch</Button>
+                <Button variant="white" href={withBase("/contact")}>Get in touch</Button>
                 <Button variant="outline-white" href="tel:+34604145242">Call +34 604 14 52 42</Button>
               </div>
             </FadeIn>

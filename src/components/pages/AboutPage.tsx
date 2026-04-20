@@ -3,6 +3,7 @@ import { Footer } from "../Footer";
 import { FadeIn } from "../FadeIn";
 import { Button } from "../Button";
 import { Heart, ShieldCheck, Target, Users } from "lucide-react";
+import { withBase } from "../../lib/paths";
 
 const values = [
   { icon: Heart, title: "Client-focused", desc: "We put our clients at the centre of everything we do. Your goals become our goals." },
@@ -23,7 +24,7 @@ export function AboutPage({
   return (
     <>
       <Navbar />
-      <main className="pt-[72px]">
+      <main className="pt-[80px]">
         <div className="flex flex-col bg-white">
           <section className="bg-cream py-20 md:py-32">
             <div className="max-w-3xl mx-auto px-4 text-center">
@@ -113,7 +114,7 @@ export function AboutPage({
               <h2 className="text-white mb-6">Want to find out more?</h2>
               <p className="text-teal-light text-lg mb-10">Get in touch today to see how we can help.</p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Button variant="white" href="/contact">Get in touch</Button>
+                <Button variant="white" href={withBase("/contact")}>Get in touch</Button>
                 <Button variant="outline-white" href="tel:+34604145242">Call +34 604 14 52 42</Button>
               </div>
             </FadeIn>

@@ -1,12 +1,18 @@
+import { withBase } from "../lib/paths";
+
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-white/70">
+    <footer className="bg-black text-white/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8">
           {/* Brand */}
           <div>
-            <a href="/" className="flex items-center gap-3 mb-6">
-              <span className="font-serif text-[26px] font-medium text-white tracking-tight">Livewire Electrical</span>
+            <a href={withBase("/")} className="flex items-center gap-3 mb-6">
+              <img
+                src={withBase("/images/livewire-logo.jpg")}
+                alt="Livewire Electrical"
+                className="h-32 w-auto"
+              />
             </a>
             <p className="text-[15px] leading-relaxed mb-6 max-w-sm">
               Bilingual electricians serving La Marina, San Fulgencio, Guardamar and the southern Costa Blanca. Fully qualified, fully insured, fully local.
@@ -22,13 +28,12 @@ export function Footer() {
           <div>
             <h4 className="text-white font-medium mb-6">Navigation</h4>
             <ul className="flex flex-col gap-3 text-[15px]">
-              <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="/services" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="/about" className="hover:text-white transition-colors">About</a></li>
-              <li><a href="/team" className="hover:text-white transition-colors">Team</a></li>
-              <li><a href="/gallery" className="hover:text-white transition-colors">Gallery</a></li>
-              <li><a href="/blog" className="hover:text-white transition-colors">Blog</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact</a></li>
+              <li><a href={withBase("/services")} className="hover:text-white transition-colors">Services</a></li>
+              <li><a href={withBase("/about")} className="hover:text-white transition-colors">About</a></li>
+              <li><a href={withBase("/gallery")} className="hover:text-white transition-colors">Gallery</a></li>
+              <li><a href={withBase("/blog")} className="hover:text-white transition-colors">Blog</a></li>
+              <li><a href={withBase("/faqs")} className="hover:text-white transition-colors">FAQs</a></li>
+              <li><a href={withBase("/contact")} className="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
 
@@ -36,11 +41,11 @@ export function Footer() {
           <div>
             <h4 className="text-white font-medium mb-6">Legal & Contact</h4>
             <ul className="flex flex-col gap-3 text-[15px]">
-              <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Notice</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact Us</a></li>
+              <li><a href={withBase("/privacy")} className="hover:text-white transition-colors">Privacy Notice</a></li>
+              <li><a href={withBase("/contact")} className="hover:text-white transition-colors">Contact Us</a></li>
               <li className="pt-2">
                 <a
-                  href="/contact"
+                  href={withBase("/contact")}
                   className="inline-block px-4 py-2 border border-white/20 rounded hover:bg-white/10 hover:text-white transition-colors text-sm font-medium"
                 >
                   Get a free quote

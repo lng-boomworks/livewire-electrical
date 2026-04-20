@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { getEntry } from 'astro:content';
+import { withBase } from '../lib/paths';
 
 const page = await getEntry('pages', 'blog');
 const d = page.data;
@@ -16,7 +17,7 @@ const posts = [
 
 <Base title={d.seo_title ?? d.title} description={d.seo_description}>
   <Navbar client:load />
-  <main class="pt-[72px]">
+  <main class="pt-[80px]">
     <section class="bg-cream py-20 md:py-32">
       <div class="max-w-3xl mx-auto px-4 text-center">
         <span class="text-teal-mid font-medium uppercase tracking-wide text-sm mb-4 block">Blog</span>
@@ -48,8 +49,8 @@ const posts = [
     <section class="py-24 bg-ivory text-center px-4">
       <div class="max-w-2xl mx-auto">
         <h2 class="mb-6">Questions? Get in touch.</h2>
-        <p class="text-lg text-text-muted mb-8">Need specific advice for your property? We answer every enquiry ourselves — in English or Spanish.</p>
-        <a href="/contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-[15px] font-medium bg-teal-deep text-white hover:opacity-90 transition-all">Contact Livewire</a>
+        <p class="text-lg text-text-muted mb-8">Need specific advice for your property? We answer every enquiry ourselves - in English or Spanish.</p>
+        <a href={withBase("/contact")} class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-[15px] font-medium bg-teal-deep text-white hover:opacity-90 transition-all">Contact Livewire</a>
       </div>
     </section>
   </main>
